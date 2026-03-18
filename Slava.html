@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Насколько хорошо ты знаешь Славу?</title>
+    <style>
+        :root {
+            --bg-color: #0b0b1a;
+            --card-bg: rgba(26, 26, 58, 0.85);
+            --accent-color: #ff00ff; /* Неоновый розовый */
+            --secondary-accent: #8a2be2; /* Фиолетовый */
+            --text-color: #e0e0ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at center, #1a1a46 0%, #0b0b1a 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Контейнер с эффектом стекла */
+        #quiz-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(138, 43, 226, 0.2);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Анимация появления */
+        .step { 
+            display: none; 
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step.active { display: block; }
+        
+        h2 { 
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px var(--accent-color);
+            letter-spacing: 1px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* Стилизация кнопок-ответов */
+        button.ans-btn {
+            padding: 15px 20px;
+            border: 2px solid var(--secondary-accent);
+            border-radius: 12px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button.ans-btn:hover {
+            background: var(--secondary-accent);
+            box-shadow: 0 0 20px var(--secondary-accent);
+            transform: scale(1.02);
+        }
+
+        button.ans-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Финальный экран */
+        .result-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            margin: 20px auto;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .result-message {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 60px;
+        }
+
+        .retry-btn {
+            background: var(--accent-color) !important;
+            border: none !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Декоративные элементы фона */
+        .bg-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--secondary-accent);
+            filter: blur(100px);
+            z-index: -1;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow" style="top: 10%; left: 10%;"></div>
+<div class="bg-glow" style="bottom: 10%; right: 10%;"></div>
+
+<div id="quiz-container">
+    <div class="step active" id="step1">
+        <h2>Кто Слава по жизни?</h2>
+        <div class="options">
+            <button class="ans-btn" onclick="nextStep(3)">🇬🇧 Англичан</button>
+            <button class="ans-btn" onclick="nextStep(2)">💩 Какашка</button>
+            <button class="ans-btn" onclick="nextStep(1)">🤡 Лох</button>
+            <button class="ans-btn" onclick="nextStep(0)">🎮 Недотдмер</button>
+        </div>
+    </div>
+
+    <div class="step" id="step2">
+        <h2>На сколько % Слава англичан?</h2>
+        <div class="options">
+            <button class="ans-btn" onclick="nextStep(3)">100% (True Brit)</button>
+            <button class="ans-btn" onclick="nextStep(0)">50% (Half-Half)</button>
+            <button class="ans-btn" onclick="nextStep(0)">25%</button>
+            <button class="ans-btn" onclick="nextStep(0)">0% (No way)</button>
+        </div>
+    </div>
+
+    <div class="step" id="step3">
+        <h2>Кто винит Славу в ТДМ?</h2>
+        <div class="options">
+            <button class="ans-btn" onclick="nextStep(3)">Лера, Карина и Фулли</button>
+            <button class="ans-btn" onclick="nextStep(2)">Никто</button>
+            <button class="ans-btn" onclick="nextStep(0)">Все</button>
+        </div>
+    </div>
+
+    <div class="step" id="step4">
+        <h2>Как сильно Слава испугался огонька Карины?</h2>
+        <div class="options">
+            <button class="ans-btn" onclick="nextStep(3)">Как какашка</button>
+            <button class="ans-btn" onclick="nextStep(0)">Не испугался</button>
+            <button class="ans-btn" onclick="nextStep(0)">Ему было все равно</button>
+        </div>
+    </div>
+
+    <div class="step" id="final">
+        <h2 class="result-title">Итоги теста</h2>
+        <div class="score-circle" id="total-score"></div>
+        <div id="result-message" class="result-message"></div>
+        <button class="ans-btn retry-btn" onclick="location.reload()">Пройти еще раз</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let totalScore = 0;
+
+    function nextStep(points) {
+        totalScore += points;
+        document.getElementById('step' + currentStep).classList.remove('active');
+        currentStep++;
+        
+        if (currentStep > 4) {
+            showResult();
+        } else {
+            setTimeout(() => {
+                document.getElementById('step' + currentStep).classList.add('active');
+            }, 100);
+        }
+    }
+
+    function showResult() {
+        document.getElementById('final').classList.add('active');
+        document.getElementById('total-score').innerText = totalScore;
+        
+        const messageBox = document.getElementById('result-message');
+        
+        if (totalScore >= 10) {
+            messageBox.innerText = "Вы любимка Славы! ❤️";
+            messageBox.style.color = "#00ffcc";
+            messageBox.style.textShadow = "0 0 15px #00ffcc";
+        } else {
+            messageBox.innerText = "Вы какашка! 💩";
+            messageBox.style.color = "#ff4d4d";
+            messageBox.style.textShadow = "0 0 15px #ff4d4d";
+        }
+    }
+</script>
+
+</body>
+</html>
